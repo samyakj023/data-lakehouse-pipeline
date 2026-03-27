@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  spark:
+    image: docker.io/spark:3.5.7-python3
+    container_name: lakehouse-spark
+    user: root
+    entrypoint: ["tail", "-f", "/dev/null"]
+    ports:
+      - "4040:4040"   # Spark UI (available during job execution)
+    volumes:
+      - ./scripts:/opt/scripts
+      - ./data:/opt/data
+      - ./delta-lake:/opt/delta-lake
